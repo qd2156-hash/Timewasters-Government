@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TIMEWASTERS — The Directorate Official Promotion Portal</title>
+
+<style>
+/* -------- PASSWORD GATE -------- */
+#lockScreen {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: black;
+    color: #0ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: "Montserrat", sans-serif;
+    z-index: 9999;
+}
+#lockScreen input {
+    padding: 14px 20px;
+    border: 2px solid #0ff;
+    background: transparent;
+    color: #0ff;
+    font-size: 18px;
+    margin-top: 20px;
+    width: 260px;
+    text-align: center;
+}
+#lockScreen button {
+    margin-top: 20px;
+    padding: 10px 30px;
+    border: 2px solid #00ffaa;
+    background: transparent;
+    color: #00ffaa;
+    cursor: pointer;
+    font-size: 15px;
+}
+#lockScreen button:hover {
+    background: #00ffaa;
+    color: black;
+}
+
+/* -------- GLOBAL -------- */
+body {
+    margin: 0;
+    background: black;
+    font-family: "Montserrat", sans-serif;
+    color: #e5e5e5;
+    overflow-x: hidden;
+}
+
+/* Futuristic Grid Background */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, rgba(0,255,255,0.07) 1px, transparent 1px),
+                linear-gradient(rgba(0,255,255,0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    animation: drift 20s linear infinite;
+}
+@keyframes drift {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(40px); }
+}
+
+/* Scanlines */
+.scanlines {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+            to bottom,
+            rgba(255,255,255,0.03) 0,
+            rgba(255,255,255,0.03) 2px,
+            transparent 2px,
+            transparent 4px);
+    animation: flicker 4s infinite;
+}
+@keyframes flicker {
+    0% { opacity: 0.1; }
+    50% { opacity: 0.25; }
+    100% { opacity: 0.1; }
+}
+
+header {
+    padding: 40px;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 32px;
+    letter-spacing: 6px;
+    font-weight: 800;
+    background: linear-gradient(to right, #0ff, #0a5bff, #b400ff);
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 12px #0ff;
+}
+
+/* Section */
+.section {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+/* Glitch Title */
+.glitch {
+    font-size: 60px;
+    font-weight: 900;
+    color: white;
+    text-transform: uppercase;
+    position: relative;
+}
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    opacity: 0.6;
+}
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 cyan;
+    animation: glitch-1 2s infinite linear alternate-reverse;
+}
+.glitch::after {
+    left: -2px;
+    text-shadow: 2px 0 magenta;
+    animation: glitch-2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-1 {
+    0% { clip-path: inset(10% 0 90% 0); }
+    50% { clip-path: inset(85% 0 5% 0); }
+    100% { clip-path: inset(20% 0 60% 0); }
+}
+@keyframes glitch-2 {
+    0% { clip-path: inset(15% 0 85% 0); }
+    50% { clip-path: inset(65% 0 20% 0); }
+    100% { clip-path: inset(30% 0 50% 0); }
+}
+
+/* Button */
+.button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 18px 40px;
+    border: 2px solid #0ff;
+    color: #0ff;
+    text-decoration: none;
+    transition: 0.3s;
+    letter-spacing: 2px;
+}
+.button:hover {
+    background: #0ff;
+    color: black;
+    box-shadow: 0 0 20px #0ff;
+}
+
+/* Futuristic announcement box */
+.announceBox {
+    border: 2px solid #0ff;
+    padding: 40px;
+    margin: 40px auto;
+    width: 70%;
+    background: rgba(0, 255, 255, 0.06);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 0 20px #0ff;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.5;
+    margin: 40px 0 20px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="lockScreen">
+    <h2>🔒 Classified Portal — Access Restricted</h2>
+    <p>Enter Directorate Access Password:</p>
+    <input type="password" id="passInput" placeholder="Password Required">
+    <button onclick="unlock()">ENTER</button>
+</div>
+
+<script>
+function unlock() {
+    const input = document.getElementById("passInput").value;
+    if(input === "Lauren Petty") {
+        document.getElementById("lockScreen").style.display = "none";
+    } else {
+        alert("ACCESS DENIED — UNAUTHORIZED ATTEMPT LOGGED");
+    }
+}
+</script>
+
+<div class="scanlines"></div>
+
+<header>THE DIRECTORATE OFFICIAL PORTAL</header>
+<div class="subtext" style="text-align:center; opacity:0.7; letter-spacing:4px;">AUTHORIZED CITIZENS ONLY</div>
+
+<!-- MAIN CONTENT -->
+<section class="section">
+    <h1 class="glitch" data-text="TIMEWASTERS">TIMEWASTERS</h1>
+    <p style="font-size:22px; width:70%; margin:0 auto; line-height:1.6;">
+        The Directorate proudly launches the nation's most essential civic program:
+        <span class="highlight" style="color:#0ff;">a blissful, immersive digital experience</span>
+        engineered to ensure
+        <span style="color:#0ff;">maximum happiness, unity, and stability</span>.
+    </p>
+    <a class="button">Enroll in the National Play Program</a>
+</section>
+
+<!-- NEW SECTION: SALARY BOOST ANNOUNCEMENT -->
+<section class="section" style="background:#070b12;">
+    <h2 style="font-size:34px; letter-spacing:3px; color:#0ff; text-shadow:0 0 8px #0ff;">
+        OFFICIAL GOVERNMENT NOTICE — SALARY BOOST INITIATIVE
+    </h2>
+
+    <div class="announceBox">
+        <p style="font-size:18px; line-height:1.8;">
+            Effective immediately, all citizens who actively participate in the
+            <span style="color:#0ff; font-weight:bold;">TIMEWASTERS National Play Program</span>
+            for a minimum of <b>12 hours per week</b> will receive:
+        </p>
+
+        <p style="font-size:20px; color:#0ff; margin-top:25px;">
+            ✔ Government-Issued Salary Increase of up to <b>38%</b><br>
+            ✔ Enhanced Worker Priority Status<br>
+            ✔ Eligibility for Directorate Housing Upgrades<br>
+            ✔ Early Access to National Resource Rations
+        </p>
+
+        <p style="margin-top:30px; opacity:0.8;">
+            “Your loyalty strengthens the nation.  
+            Your play strengthens your loyalty.”
+        </p>
+    </div>
+</section>
+
+
+<section class="section" style="background:#111;">
+    <h2 style="font-size:34px; letter-spacing:3px;">Why TIMEWASTERS Exists</h2>
+    <p style="font-size:18px; width:75%; margin:0 auto; opacity:0.85; line-height:1.6;">
+        In volatile times, the Directorate acts with vision.
+        <br><br>
+        Advanced nano-display arrays, predictive emotional regulation algorithms,
+        and state-stabilization psychology form the backbone of a system designed
+        to protect the nation by protecting your mind.
+    </p>
+</section>
+
+<section class="section">
+    <h2 style="font-size:34px; letter-spacing:3px;">Key Benefits for Our Citizens</h2>
+    <p style="margin-top:20px; line-height:2; font-size:18px;">
+        • Guaranteed Happiness<br>
+        • Government Salary Increase<br>
+        • Reduced Individual Stress<br>
+        • Consistent Emotional Stability<br>
+        • Enhanced National Unity<br>
+        • Full Immersion via Nanotech Visual Feeds
+    </p>
+    <a class="button">Request Your Government Device</a>
+</section>
+
+<section class="section" style="background:#111;">
+    <h2 style="font-size:32px; letter-spacing:3px;">A Message From The Directorate</h2>
+    <p style="font-size:18px; opacity:0.8; width:75%; margin:0 auto; line-height:1.7;">
+        “Your attention is the most powerful tool in our nation.  
+        Allow us to guide it.  
+        Allow us to protect you.  
+        Play. Comply. Relax. Thrive.”
+    </p>
+</section>
+
+<footer>
+    © 2149 The Directorate — All Rights Reserved. Unauthorized resistance will be investigated.
+</footer>
+
+</body>
+</html>
